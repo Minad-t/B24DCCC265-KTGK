@@ -1,5 +1,5 @@
-import { PlusOutlined } from '@ant-design/icons';
-import { Button, message, Popconfirm, Table, Form, Input, Select, Row, Col, Space, Badge } from 'antd';
+import { PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
+import { Button, message, Popconfirm, Table, Form, Input, Select, Row, Col, Space, Badge, Card } from 'antd';
 import React, { useState, useEffect } from 'react';
 import { PageContainer } from '@ant-design/pro-layout';
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
@@ -134,27 +134,29 @@ const CourseManagement: React.FC = () => {
     {
       title: 'Hành động',
       dataIndex: 'option',
-      render: (_, record) => [
-        <a
-          key="edit"
-          onClick={() => {
-            setCurrentRow(record);
-            handleUpdateModalVisible(true);
-          }}
-        >
-          Chỉnh sửa
-        </a>,
-        <Popconfirm
-          key="delete"
-          title="Bạn có chắc chắn muốn xóa khóa học này?"
-          onConfirm={() => handleDelete(record.id)}
-          disabled={record.studentCount > 0}
-        >
-          <a href="#" style={{ color: record.studentCount > 0 ? 'grey' : 'red' }}>
-            Xóa
-          </a>
-        </Popconfirm>,
-      ],
+      render: (_, record) => (
+        <Space size="middle">
+          <Button
+            type="link"
+            icon={<EditOutlined />}
+            onClick={() => {
+              setCurrentRow(record);
+              handleUpdateModalVisible(true);
+            }}
+          >
+            Chỉnh sửa
+          </Button>
+          <Popconfirm
+            title="Bạn có chắc chắn muốn xóa khóa học này?"
+            onConfirm={() => handleDelete(record.id)}
+            disabled={record.studentCount > 0}
+          >
+            <Button type="link" danger icon={<DeleteOutlined />} disabled={record.studentCount > 0}>
+              Xóa
+            </Button>
+          </Popconfirm>
+        </Space>
+      ),
     },
   ];
 
@@ -212,19 +214,25 @@ const CourseManagement: React.FC = () => {
 
   return (
     <PageContainer>
-      <div style={{ background: '#fff', padding: 24, marginBottom: 24 }}>{renderFilterForm()}</div>
-      <div style={{ background: '#fff', padding: 24 }}>
-        <Button
-          type="primary"
-          key="primary"
-          onClick={() => {
-            setCurrentRow(undefined);
-            handleUpdateModalVisible(true);
-          }}
-          style={{ marginBottom: 16 }}
-        >
-          <PlusOutlined /> Thêm mới
-        </Button>
+      <Card bordered={false} style={{ marginBottom: 24 }}>
+        {renderFilterForm()}
+      </Card>
+      <Card 
+        bordered={false} 
+        title="Danh sách khóa học"
+        extra={
+          <Button
+            type="primary"
+            key="primary"
+            onClick={() => {
+              setCurrentRow(undefined);
+              handleUpdateModalVisible(true);
+            }}
+          >
+            <PlusOutlined /> Thêm mới
+          </Button>
+        }
+      >
         <Table<Course>
           rowKey="id"
           dataSource={courses}
@@ -233,7 +241,7 @@ const CourseManagement: React.FC = () => {
           pagination={pagination}
           onChange={handleTableChange}
         />
-      </div>
+      </Card>
       <UpdateForm
         onSubmit={async (value) => {
           let success;
