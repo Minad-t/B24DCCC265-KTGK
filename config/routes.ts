@@ -36,6 +36,12 @@
 		component: './RandomUser',
 		icon: 'ArrowsAltOutlined',
 	},
+	{
+		path: '/course-management',
+		name: 'Quản lý khóa học',
+		icon: 'BookOutlined',
+		component: './CourseManagement',
+	},
 
 	// DANH MUC HE THONG
 	// {
